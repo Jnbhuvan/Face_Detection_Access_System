@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vehicle Access Control System</title>
+
+    <style>
+      /* ===== RESET ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      /* ===== BODY ===== */
+      body {
+        min-height: 100vh;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+          url("https://images.unsplash.com/photo-1503376780353-7e6692767b70")
+            no-repeat center/cover;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ===== HEADER ===== */
+      header {
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(8px);
+      }
+
+      header h2 {
+        color: #00ffd5;
+      }
+
+      nav a {
+        margin-left: 20px;
+        text-decoration: none;
+        color: #fff;
+        transition: 0.3s;
+      }
+
+      nav a:hover {
+        color: #00ffd5;
+      }
+
+      /* ===== MAIN CONTAINER ===== */
+      .main {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* ===== GLASS CARD ===== */
+      .container {
+        width: 700px; /* Increased */
+        padding: 30px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        text-align: center;
+      }
+
+      /* ===== TITLE ===== */
+      h1 {
+        font-size: 22px;
+        margin-bottom: 20px;
+        color: #00ffd5;
+      }
+
+      /* ===== VIDEO ===== */
+      .video-wrapper {
+        position: relative;
+        height: 380px; /* Increased camera size */
+        border-radius: 15px;
+        overflow: hidden;
+        border: 3px solid #00ffd5;
+      }
+
+      video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* ===== SCAN LINE ===== */
+      .scan-line {
+        position: absolute;
+        width: 100%;
+        height: 3px;
+        background: #00ff00;
+        animation: scan 2s infinite linear;
+      }
+
+      @keyframes scan {
+        0% {
+          top: 0;
+        }
+        100% {
+          top: 100%;
+        }
+      }
+
+      /* ===== BUTTON ===== */
+      button {
+        margin-top: 20px;
+        padding: 12px 20px;
+        background: linear-gradient(45deg, #00ffd5, #00aaff);
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        color: #000;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: scale(1.08);
+        box-shadow: 0 0 15px #00ffd5;
+      }
+
+      /* ===== STATUS ===== */
+      #status {
+        margin-top: 15px;
+        padding: 10px;
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.4);
+      }
+
+      /* ===== ABOUT ===== */
+      .about {
+        text-align: center;
+        padding: 40px;
+        background: rgba(0, 0, 0, 0.7);
+      }
+
+      .about h2 {
+        color: #00ffd5;
+        margin-bottom: 10px;
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        text-align: center;
+        padding: 15px;
+        background: rgba(0, 0, 0, 0.6);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header>
+      <h1>
+        Vehicle Access Control System <br />
+        with Face Recognition
+      </h1>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </nav>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <div class="main">
+      <div class="container">
+        <h1>
+          Vehicle Access Control System <br />
+          with Face Recognition
+        </h1>
+
+        <div class="video-wrapper">
+          <video id="video" autoplay></video>
+          <div class="scan-line"></div>
+        </div>
+
+        <canvas id="canvas" hidden></canvas>
+
+        <button onclick="capture()">🔍 Scan Face</button>
+
+        <div id="status">Status: Idle</div>
+      </div>
+    </div>
+
+    <!-- ===== ABOUT ===== -->
+    <div class="about">
+      <h2>About System</h2>
+      <p>
+        This smart vehicle access control system uses face recognition
+        technology to grant or deny entry. Designed for secure environments like
+        campuses, parking lots, and corporate offices.
+      </p>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+      © 2026 Vehicle Access Control System | Built for Smart Security 🚀
+    </footer>
+
+    <script>
+      const video = document.getElementById("video");
+      const canvas = document.getElementById("canvas");
+      const statusText = document.getElementById("status");
+
+      // Webcam
+      navigator.mediaDevices.getUserMedia({ video: true }).then((stream) => {
+        video.srcObject = stream;
+      });
+
+      // Capture
+      function capture() {
+        const ctx = canvas.getContext("2d");
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+
+        ctx.drawImage(video, 0, 0);
+
+        const dataURL = canvas.toDataURL("image/jpeg");
+
+        statusText.innerHTML = "⏳ Scanning...";
+        statusText.style.color = "yellow";
+
+        fetch("/verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ image: dataURL }),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.status === "success") {
+              statusText.innerHTML = `✅ Access Granted - Welcome ${data.name}`;
+              statusText.style.color = "lime";
+
+              // ✅ REDIRECT AFTER SUCCESS
+              setTimeout(() => {
+                window.location.href = "/success"; // change route if needed
+              }, 2000);
+            } else if (data.status === "denied") {
+              statusText.innerHTML = "❌ Access Denied";
+              statusText.style.color = "red";
+            } else {
+              statusText.innerHTML = data.message;
+              statusText.style.color = "orange";
+            }
+          });
+      }
+    </script>
+  </body>
+</html>

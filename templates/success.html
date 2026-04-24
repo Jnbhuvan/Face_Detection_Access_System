@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Access Granted</title>
+
+    <style>
+      /* ===== RESET ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      /* ===== BODY (SAME AS INDEX) ===== */
+      body {
+        min-height: 100vh;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+          url("https://images.unsplash.com/photo-1503376780353-7e6692767b70")
+            no-repeat center/cover;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ===== HEADER ===== */
+      header {
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(8px);
+      }
+
+      header h2 {
+        color: #00ffd5;
+      }
+
+      nav a {
+        margin-left: 20px;
+        text-decoration: none;
+        color: #fff;
+        transition: 0.3s;
+      }
+
+      nav a:hover {
+        color: #00ffd5;
+      }
+
+      /* ===== MAIN ===== */
+      .main {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* ===== GLASS CONTAINER (MATCHED) ===== */
+      .container {
+        width: 700px;
+        padding: 30px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        text-align: center;
+      }
+
+      /* ===== TITLE ===== */
+      h1 {
+        font-size: 26px;
+        margin-bottom: 15px;
+        color: #00ffd5;
+      }
+
+      /* ===== SUCCESS ICON ===== */
+      .success-icon {
+        font-size: 70px;
+        margin-bottom: 10px;
+      }
+
+      /* ===== TEXT ===== */
+      p {
+        color: #ddd;
+        line-height: 1.6;
+      }
+
+      /* ===== INFO BOX ===== */
+      .info {
+        margin-top: 20px;
+        padding: 20px;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.4);
+        text-align: left;
+      }
+
+      /* ===== BUTTON ===== */
+      button {
+        margin-top: 25px;
+        padding: 12px 25px;
+        background: linear-gradient(45deg, #00ffd5, #00aaff);
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        color: #000;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: scale(1.08);
+        box-shadow: 0 0 15px #00ffd5;
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        text-align: center;
+        padding: 15px;
+        background: rgba(0, 0, 0, 0.6);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ===== HEADER (SAME AS INDEX) ===== -->
+    <header>
+      <h2>🚗 VACS</h2>
+      <nav>
+        <a href="/index.html">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </nav>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <div class="main">
+      <div class="container">
+        <div class="success-icon">✅</div>
+
+        <h1>Access Granted</h1>
+
+        <p>
+          Identity verified successfully using
+          <strong>Face Recognition Technology</strong>.
+        </p>
+
+        <div class="info">
+          <p>
+            🚗 <strong>About This System:</strong><br /><br />
+
+            This Smart Vehicle Access Control System ensures that only
+            authorized users can access secured areas.<br /><br />
+
+            🔍 Captures live camera feed<br />
+            🧠 Performs face recognition authentication<br />
+            🚧 Grants or denies access instantly<br />
+            📊 Can be extended with logs & analytics<br /><br />
+
+            💡 Use Cases:<br />
+            • Smart Parking Systems<br />
+            • College / Office Entry Gates<br />
+            • Residential Security<br />
+          </p>
+        </div>
+
+        <button onclick="goBack()">🔙 Back to Authentication</button>
+      </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>© 2026 Vehicle Access Control System | Smart Security 🚀</footer>
+
+    <script>
+      function goBack() {
+        window.location.href = "/";
+      }
+    </script>
+  </body>
+</html>

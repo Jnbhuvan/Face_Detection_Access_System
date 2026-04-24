@@ -1,0 +1,52 @@
+body {
+  background: #0f172a;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+
+.container {
+  margin-top: 40px;
+}
+
+.video-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+video {
+  width: 500px;
+  border-radius: 10px;
+  border: 2px solid cyan;
+}
+
+.scan-line {
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: cyan;
+  animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+  0% {
+    top: 0;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: cyan;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+#status {
+  margin-top: 20px;
+  font-size: 20px;
+}
